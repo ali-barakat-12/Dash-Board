@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdminPanel — Dashboard</title>
+  <meta name="description" content="A modern, clean Admin Dashboard UI built with HTML, CSS & Vanilla JavaScript." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== WRAPPER ===================== -->
+  <div class="wrapper">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar" id="sidebar">
+
+      <!-- Logo / Brand -->
+      <div class="sidebar__brand">
+        <div class="sidebar__logo">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <span class="sidebar__brand-name">AdminPanel</span>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar__nav">
+        <p class="sidebar__section-label">Main Menu</p>
+        <ul class="sidebar__list">
+
+          <li class="sidebar__item">
+            <a href="#" class="sidebar__link active" id="nav-dashboard" data-page="Dashboard">
+              <i class="fa-solid fa-gauge-high sidebar__icon"></i>
+              <span class="sidebar__text">Dashboard</span>
+            </a>
+          </li>
+
+          <li class="sidebar__item">
+            <a href="#" class="sidebar__link" id="nav-users" data-page="Users">
+              <i class="fa-solid fa-users sidebar__icon"></i>
+              <span class="sidebar__text">Users</span>
+            </a>
+          </li>
+
+          <li class="sidebar__item">
+            <a href="#" class="sidebar__link" id="nav-products" data-page="Products">
+              <i class="fa-solid fa-box-open sidebar__icon"></i>
+              <span class="sidebar__text">Products</span>
+            </a>
+          </li>
+
+          <li class="sidebar__item">
+            <a href="#" class="sidebar__link" id="nav-orders" data-page="Orders">
+              <i class="fa-solid fa-cart-shopping sidebar__icon"></i>
+              <span class="sidebar__text">Orders</span>
+            </a>
+          </li>
+
+        </ul>
+
+        <p class="sidebar__section-label">System</p>
+        <ul class="sidebar__list">
+
+          <li class="sidebar__item">
+            <a href="#" class="sidebar__link" id="nav-settings" data-page="Settings">
+              <i class="fa-solid fa-gear sidebar__icon"></i>
+              <span class="sidebar__text">Settings</span>
+            </a>
+          </li>
+
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar__footer">
+        <div class="sidebar__avatar">
+          <img
+            src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff&size=40"
+            alt="Admin Avatar"
+          />
+        </div>
+        <div class="sidebar__user-info">
+          <span class="sidebar__user-name">Admin User</span>
+          <span class="sidebar__user-role">Super Admin</span>
+        </div>
+      </div>
+
+    </aside>
+    <!-- END SIDEBAR -->
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <main class="main">
+
+      <!-- ===================== NAVBAR ===================== -->
+      <header class="navbar">
+
+        <!-- Hamburger toggle (mobile) -->
+        <button class="navbar__toggle" id="menuToggle" aria-label="Toggle sidebar">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Page Title (changes on nav click) -->
+        <div class="navbar__title">
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+
+        <!-- Right side: search + profile -->
+        <div class="navbar__right">
+
+          <!-- Search Box -->
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-box__icon"></i>
+            <input
+              type="text"
+              class="search-box__input"
+              id="searchInput"
+              placeholder="Search anything..."
+              aria-label="Search"
+            />
+          </div>
+
+          <!-- Notifications Bell -->
+          <button class="navbar__icon-btn" id="notifBtn" aria-label="Notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="badge">3</span>
+          </button>
+
+          <!-- Profile Picture -->
+          <div class="navbar__profile" id="profileBtn">
+            <img
+              src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff&size=38"
+              alt="Profile"
+              class="navbar__profile-img"
+            />
+            <span class="navbar__profile-name">Admin</span>
+          </div>
+
+        </div>
+      </header>
+      <!-- END NAVBAR -->
+
+      <!-- ===================== PAGE CONTENT ===================== -->
+      <div class="content">
+
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+          <div class="welcome-banner__text">
+            <h2>Welcome back, Admin! 👋</h2>
+            <p>Here's what's happening with your store today.</p>
+          </div>
+          <div class="welcome-banner__date" id="currentDate"></div>
+        </div>
+
+        <!-- ===================== STATISTICS CARDS ===================== -->
+        <section class="cards-grid" aria-label="Statistics">
+
+          <!-- Card 1: Total Users -->
+          <article class="card card--blue">
+            <div class="card__icon-wrap">
+              <i class="fa-solid fa-users card__icon"></i>
+            </div>
+            <div class="card__info">
+              <p class="card__label">Total Users</p>
+              <h3 class="card__value" data-target="12480">0</h3>
+            </div>
+            <div class="card__trend card__trend--up">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+              <span>+12% this month</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Total Products -->
+          <article class="card card--purple">
+            <div class="card__icon-wrap">
+              <i class="fa-solid fa-box-open card__icon"></i>
+            </div>
+            <div class="card__info">
+              <p class="card__label">Total Products</p>
+              <h3 class="card__value" data-target="3240">0</h3>
+            </div>
+            <div class="card__trend card__trend--up">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+              <span>+5% this month</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Total Orders -->
+          <article class="card card--green">
+            <div class="card__icon-wrap">
+              <i class="fa-solid fa-cart-shopping card__icon"></i>
+            </div>
+            <div class="card__info">
+              <p class="card__label">Total Orders</p>
+              <h3 class="card__value" data-target="8760">0</h3>
+            </div>
+            <div class="card__trend card__trend--down">
+              <i class="fa-solid fa-arrow-trend-down"></i>
+              <span>-2% this month</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Total Revenue -->
+          <article class="card card--orange">
+            <div class="card__icon-wrap">
+              <i class="fa-solid fa-dollar-sign card__icon"></i>
+            </div>
+            <div class="card__info">
+              <p class="card__label">Total Revenue</p>
+              <h3 class="card__value" data-target="94200" data-prefix="$">0</h3>
+            </div>
+            <div class="card__trend card__trend--up">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+              <span>+18% this month</span>
+            </div>
+          </article>
+
+        </section>
+        <!-- END CARDS -->
+
+        <!-- ===================== DATA TABLE ===================== -->
+        <section class="table-section" aria-label="Users Table">
+
+          <!-- Table Header -->
+          <div class="table-section__header">
+            <div>
+              <h2 class="table-section__title">
+                <i class="fa-solid fa-table-list"></i> Recent Users
+              </h2>
+              <p class="table-section__subtitle">Showing latest 5 registered users</p>
+            </div>
+            <button class="btn-primary" id="addUserBtn">
+              <i class="fa-solid fa-plus"></i> Add User
+            </button>
+          </div>
+
+          <!-- Scrollable Table Wrapper -->
+          <div class="table-wrapper">
+            <table class="data-table" id="usersTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+
+                <!-- Row 1 -->
+                <tr>
+                  <td>01</td>
+                  <td>
+                    <div class="table-user">
+                      <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&background=6366f1&color=fff&size=34" alt="Sarah Johnson" />
+                      <span>Sarah Johnson</span>
+                    </div>
+                  </td>
+                  <td>sarah.johnson@email.com</td>
+                  <td><span class="badge-role badge-role--admin">Admin</span></td>
+                  <td><span class="status status--active">Active</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn action-btn--edit" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                      <button class="action-btn action-btn--delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr>
+                  <td>02</td>
+                  <td>
+                    <div class="table-user">
+                      <img src="https://ui-avatars.com/api/?name=Mark+Davis&background=8b5cf6&color=fff&size=34" alt="Mark Davis" />
+                      <span>Mark Davis</span>
+                    </div>
+                  </td>
+                  <td>mark.davis@email.com</td>
+                  <td><span class="badge-role badge-role--editor">Editor</span></td>
+                  <td><span class="status status--active">Active</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn action-btn--edit" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                      <button class="action-btn action-btn--delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr>
+                  <td>03</td>
+                  <td>
+                    <div class="table-user">
+                      <img src="https://ui-avatars.com/api/?name=Emily+Chen&background=10b981&color=fff&size=34" alt="Emily Chen" />
+                      <span>Emily Chen</span>
+                    </div>
+                  </td>
+                  <td>emily.chen@email.com</td>
+                  <td><span class="badge-role badge-role--viewer">Viewer</span></td>
+                  <td><span class="status status--inactive">Inactive</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn action-btn--edit" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                      <button class="action-btn action-btn--delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr>
+                  <td>04</td>
+                  <td>
+                    <div class="table-user">
+                      <img src="https://ui-avatars.com/api/?name=James+Wilson&background=f59e0b&color=fff&size=34" alt="James Wilson" />
+                      <span>James Wilson</span>
+                    </div>
+                  </td>
+                  <td>james.wilson@email.com</td>
+                  <td><span class="badge-role badge-role--editor">Editor</span></td>
+                  <td><span class="status status--pending">Pending</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn action-btn--edit" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                      <button class="action-btn action-btn--delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5 -->
+                <tr>
+                  <td>05</td>
+                  <td>
+                    <div class="table-user">
+                      <img src="https://ui-avatars.com/api/?name=Layla+Hassan&background=ef4444&color=fff&size=34" alt="Layla Hassan" />
+                      <span>Layla Hassan</span>
+                    </div>
+                  </td>
+                  <td>layla.hassan@email.com</td>
+                  <td><span class="badge-role badge-role--admin">Admin</span></td>
+                  <td><span class="status status--active">Active</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn action-btn--edit" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                      <button class="action-btn action-btn--delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+          <!-- END TABLE WRAPPER -->
+
+        </section>
+        <!-- END TABLE SECTION -->
+
+      </div>
+      <!-- END CONTENT -->
+
+    </main>
+    <!-- END MAIN -->
+
+  </div>
+  <!-- END WRAPPER -->
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Main JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
